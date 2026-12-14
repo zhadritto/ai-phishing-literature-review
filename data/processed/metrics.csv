@@ -1,0 +1,7 @@
+metric,percent
+accuracy,80.3085
+recall,77.8659
+specificity,85.8969
+false_positive_rate,14.1031
+false_negative_rate,22.1341
+balanced_accuracy,81.8814

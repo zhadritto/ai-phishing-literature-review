@@ -1,0 +1,4 @@
+level,answers,correct,errors,accuracy,answer_share,error_share,recall,specificity,balanced_accuracy
+guessing,532,331,201,62.2180,6.6725,12.8025,58.1602,69.2308,63.6955
+likely,1683,1203,480,71.4795,21.1087,30.5732,65.3578,84.5438,74.9508
+certain,5758,4869,889,84.5606,72.2187,56.6242,83.0258,88.2457,85.6358

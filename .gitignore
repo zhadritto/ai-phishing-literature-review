@@ -1,31 +1,9 @@
-
-# Python
 __pycache__/
-*.py[cod]
-*.pyo
-
-# Virtual environments
+*.pyc
 .venv/
-venv/
-env/
-
-# Jupyter
 .ipynb_checkpoints/
-*.ipynb_checkpoints/
-
-# Private survey data
-data/raw/responses.csv
-data/processed/student_responses_long.csv
-
-# Other private exports
-*.xlsx
-*.xls
-
-# Temporary files
-.DS_Store
+*.aux
 *.log
-*.tmp
-
-# Keep benchmark logs and approved research metadata
-!data/raw/test_run.jsonl
-!data/metadata/email_answer_key.csv
+*.bbl
+*.blg
+.DS_Store
