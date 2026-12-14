@@ -1,0 +1,7 @@
+email_class,confidence,participants,answers,events,rate,wilson_lo,wilson_hi,suppressed
+legitimate,certain,493,1693,1494,0.8825,0.8662,0.8969,False
+legitimate,guessing,110,195,135,0.6923,0.6243,0.7529,False
+legitimate,likely,259,537,454,0.8454,0.8124,0.8735,False
+phishing,certain,605,4065,3375,0.8303,0.8184,0.8415,False
+phishing,guessing,169,337,196,0.5816,0.5283,0.6331,False
+phishing,likely,413,1146,749,0.6536,0.6256,0.6806,False
