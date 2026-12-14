@@ -1,0 +1,4 @@
+method,accuracy,balanced_accuracy
+Fair coin (expected),50.0000,50.0000
+Majority class,69.5848,50.0000
+Human judgments,80.3085,81.8814
