@@ -1,0 +1,19 @@
+Phase 2: 683 participants, 7973 judgments
+accuracy: 80.31%
+recall: 77.87%
+specificity: 85.90%
+false_positive_rate: 14.10%
+false_negative_rate: 22.13%
+balanced_accuracy: 81.88%
+test_class_weights (test_analysis.AnalysisTests.test_class_weights) ... ok
+test_confusion (test_analysis.AnalysisTests.test_confusion) ... ok
+test_errors (test_analysis.AnalysisTests.test_errors) ... ok
+test_integrity (test_analysis.AnalysisTests.test_integrity) ... ok
+test_other_counts (test_analysis.AnalysisTests.test_other_counts) ... ok
+test_rates (test_analysis.AnalysisTests.test_rates) ... ok
+test_totals (test_analysis.AnalysisTests.test_totals) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.009s
+
+OK
