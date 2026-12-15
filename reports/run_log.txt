@@ -5,15 +5,19 @@ specificity: 85.90%
 false_positive_rate: 14.10%
 false_negative_rate: 22.13%
 balanced_accuracy: 81.88%
+d_prime 1.8434
+criterion 0.1540
 test_class_weights (test_analysis.AnalysisTests.test_class_weights) ... ok
 test_confusion (test_analysis.AnalysisTests.test_confusion) ... ok
+test_detection_symmetry_and_boundary (test_analysis.AnalysisTests.test_detection_symmetry_and_boundary) ... ok
 test_errors (test_analysis.AnalysisTests.test_errors) ... ok
 test_integrity (test_analysis.AnalysisTests.test_integrity) ... ok
 test_other_counts (test_analysis.AnalysisTests.test_other_counts) ... ok
+test_pooled_detection (test_analysis.AnalysisTests.test_pooled_detection) ... ok
 test_rates (test_analysis.AnalysisTests.test_rates) ... ok
 test_totals (test_analysis.AnalysisTests.test_totals) ... ok
 
 ----------------------------------------------------------------------
-Ran 7 tests in 0.009s
+Ran 9 tests in 0.012s
 
 OK
