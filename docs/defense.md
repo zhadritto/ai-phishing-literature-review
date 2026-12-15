@@ -1,26 +1,118 @@
-# Five-minute defense plan
+# Five-Minute Defense Plan
 
-Aim for two and a half minutes each. Use four slides, then allow three minutes for questions.
+The presentation consists of exactly five slides, including the title slide. Each speaker has approximately two and a half minutes. The presentation is followed by a three-minute Q&A session.
 
-## Zhadyra · 0:00–1:00 · Why confidence matters
+## Slide 1 — Title and Introduction
 
-Ask how a group with high accuracy can still contain most mistakes. Define the target as correctly classifying an email as phishing or legitimate. Separate this from guessing authorship or measuring clicks. Explain why the project uses a published aggregate dataset. Introduce the question of whether the confidence gradient persists after class balancing.
+Zhadyra · 0:00–0:15
 
-## Zhadyra · 1:00–2:30 · Where the numbers come from
+Introduce the authors, university and final research title:
 
-Show the analysis flow from the paper. Credit Scott Altiparmak and Zenodo. Describe the preprint status, Phase 2 selection and 683 people contributing 7,973 judgments. Explain the six cells and why participant counts cannot be added. Show the independent false alarm check within the release. Pass to Meirim with “What changes when we give the two classes equal weight?”
+*Confidence and Accuracy in Human Classification of AI-Generated Phishing and Legitimate Emails.*
 
-## Meirim · 2:30–4:00 · What the results show
+## Slide 2 — Research Problem, Gap and Contributions
 
-Show the confidence figure and the majority reference. Use one example to explain balanced accuracy. Human judgments achieved 80.31% pooled accuracy versus 69.58% for the majority rule. Balanced accuracy was 81.88% versus 50%. Explain that the confidence ordering persists within each class. Show 889 / 5,758 and 889 / 1,570. Pause to let the audience read the denominators.
+Zhadyra · 0:15–1:00
 
-## Meirim · 4:00–5:00 · What can be concluded
+Explain why confident email judgments can still be incorrect. Distinguish phishing classification from authorship recognition and click-based outcomes.
 
-Explain that 72.22% of answers were certain. A low error rate applied to many answers can still yield many errors. Highlight repeated judgments, a game setting and limited access to individual records. Suggest an independent replication with consent and probability estimates. End by recommending that evaluators report both error rates and counts.
+Introduce the three research questions concerning classification performance, confidence under equal class weights and the distribution of confident errors.
 
-## Questions for both speakers
+Explain the original contributions of the secondary analysis.
 
-- Why use a preprint? The accessible counts permit transparent checks. Conclusions are limited to this release and should be replicated.
-- Why no p-value? Participants and items repeat. Aggregate cells cannot recover their dependence.
-- What is original? Reconstructing and checking counts, comparing baselines, and standardizing class weights across confidence levels. The original study collected all judgments.
-- Can we infer AI is more deceptive? There is no human-written comparison group.
+## Slide 3 — Data and Methodology
+
+Zhadyra · 1:00–2:30
+
+Explain the transition from the pilot survey to secondary data analysis following peer review and with the instructor's approval.
+
+Credit Scott Altiparmak and the public Zenodo dataset. Explain the preprint status, Phase 2 selection and the distinction between 683 participants and 7,973 repeated judgments.
+
+Describe the reconstruction of the confusion matrix, verification of aggregate counts, balanced accuracy and reference rules.
+
+Clarify that both phishing and legitimate messages were AI-generated.
+
+Transition to Meirim: “What changes when we give the two classes equal weight?”
+
+## Slide 4 — Results and Baselines
+
+Meirim · 2:30–4:00
+
+Present the main statistical results:
+
+- Human accuracy: 80.31%.
+- Majority-class baseline: 69.58%.
+- Fair-coin baseline: 50%.
+- Balanced accuracy: 81.88%.
+- Recall: 77.87%.
+- False positive rate: 14.10%.
+- Sensitivity (d′): 1.8434.
+- Response criterion (c): 0.1540.
+
+Show that balanced accuracy increases across confidence levels: 63.70%, 74.95% and 85.64%.
+
+Explain the distinction between 889 out of 5,758 certain judgments being incorrect (15.44%) and 889 out of 1,570 errors being marked certain (56.62%).
+
+## Slide 5 — Conclusion, Limitations and Future Work
+
+Meirim · 4:00–5:00
+
+Summarize the answers to the three research questions.
+
+Explain that 72.22% of judgments were marked certain, which accounts for the large proportion of errors in this confidence category.
+
+Discuss the main limitations: repeated judgments, aggregate data, the game-based setting and the absence of a human-authored comparison group.
+
+Recommend independent replication using participant-level data, informed consent and numerical confidence estimates.
+
+Conclude by recommending that evaluators report both error rates and error counts.
+
+## Peer Review Integration
+
+The revised manuscript addresses all four peer reviews. The Response Letter documents 35 numbered comments:
+
+- 20 addressed.
+- 8 partially addressed.
+- 7 no longer applicable following the methodological change.
+
+One additional reviewer recommendation is addressed separately.
+
+The revisions include explicit research questions, a comparative literature table, ethical considerations, data availability, additional statistical metrics and clearer limitations.
+
+## Questions for Both Speakers
+
+Why use a preprint?
+
+The public aggregate counts permit transparent and reproducible analysis. Conclusions remain limited to the published dataset and require independent replication.
+
+Why are there no p-values or participant-level confidence intervals?
+
+Participants and items repeat. The aggregate tables cannot recover their dependence structure.
+
+What is original in this research?
+
+Reconstructing and checking classification counts, comparing reference rules, standardizing class weights across confidence levels and calculating pooled signal detection metrics.
+
+Can we infer that AI-generated phishing is more deceptive than human-written phishing?
+
+No. There is no matched human-authored comparison group.
+
+What does positive response criterion mean?
+
+It indicates a slightly conservative tendency to classify messages as phishing under the signal detection model.
+
+How were the results verified?
+
+The analysis uses automated data integrity checks and nine unit tests. The results can be reproduced using the public repository.
+
+## Reproducibility
+
+Run:
+
+
+python -m pip install -r requirements.txt
+python -m unittest discover -s tests -v
+python main.py
+
+
+All nine automated tests should pass, and the generated statistical results should match the final manuscript.
