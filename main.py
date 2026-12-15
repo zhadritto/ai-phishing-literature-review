@@ -1,4 +1,4 @@
-"""Rebuild all four numeric tables and both figures."""
+"""Rebuild all five numeric tables and both figures."""
 import csv
 from src.load_data import ROOT, load
 from src.metrics import analyze
@@ -20,6 +20,8 @@ def main():
     print(f"Phase 2: {people} participants, {sum(n for n, _ in cells.values())} judgments")
     for row in results["metrics"]:
         print(f"{row['metric']}: {row['percent']:.2f}%")
+    for name, value in results["signal_detection"][0].items():
+        print(name, "undefined" if value is None else f"{value:.4f}")
 
 
 if __name__ == "__main__":
