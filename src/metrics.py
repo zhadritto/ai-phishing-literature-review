@@ -1,5 +1,20 @@
-"""Answer-weighted descriptive estimates. All rates are percentages."""
+"""Answer-weighted descriptive estimates. Rates are percentages. Signal-detection indices are unitless."""
+from statistics import NormalDist
+
 from .load_data import CLASSES, LEVELS
+
+
+def signal_detection(hits, positives, alarms, negatives):
+    """Equal-variance Gaussian indices for pooled decisions only.
+
+    Boundary rates have no finite inverse normal. Leave them undefined
+    rather than introducing a correction without a specified model.
+    """
+    if not (0 < hits < positives and 0 < alarms < negatives):
+        return {"d_prime": None, "criterion": None}
+    z = NormalDist().inv_cdf
+    h, f = z(hits / positives), z(alarms / negatives)
+    return {"d_prime": h - f, "criterion": -(h + f) / 2}
 
 
 def analyze(cells):
@@ -23,6 +38,7 @@ def analyze(cells):
                            recall=100*x/a, specificity=100*y/b,
                            balanced_accuracy=50*(x/a+y/b)))
     return {
+        "signal_detection": [signal_detection(tp, p, fp, neg)],
         "confusion": [dict(actual="phishing", phishing=tp, legitimate=fn),
                       dict(actual="legitimate", phishing=fp, legitimate=tn)],
         "metrics": [dict(metric=k, percent=100*v) for k, v in scores.items()],
