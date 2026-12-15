@@ -4,9 +4,11 @@ This descriptive secondary analysis uses a fixed public release. The target is t
 
 ## Questions
 
-1. What are pooled accuracy, recall, specificity and balanced accuracy relative to two simple baselines?
-2. Does the ordering of accuracy by confidence persist when each email class has equal weight?
-3. How do the fraction of errors among certain answers and the fraction of all errors labeled certain differ?
+**RQ1.** How accurately did participants classify messages relative to chance and majority prediction, and what were the two error rates?
+
+**RQ2.** Does accuracy increase with reported confidence under both observed and equal class weights?
+
+**RQ3.** What fraction of certain judgments were wrong, and what fraction of errors were certain?
 
 ## Analysis flow
 
@@ -27,3 +29,13 @@ For each confidence level, compute both pooled accuracy and the simple mean of r
 ## Boundaries
 
 Phase 2 follows a change to the interface. Pooling phases could confound that change with performance. Repeated participants and messages make independent-trial tests inappropriate. The public tables do not support individual calibration, participant-level bootstrap or causal effects. Confidence is ordinal. No probabilities are assigned to its labels. The literature comparison is purposive and does not pool outcome measures.
+
+## Decision measures and interpretation
+
+For RQ1 let H = TP/(TP+FN) and F = FP/(FP+TN). Under the equal-variance Gaussian convention d′ = z(H) − z(F) and c = −(z(H) + z(F))/2, with z the standard normal quantile (Stanislaw and Todorov, 1999). Apply these to pooled rates only. For H or F equal to zero or one the code leaves both fields blank. There is no continuity correction. These indices are dimensionless. A positive c places the criterion above the neutral midpoint.
+
+For RQ2 compute pooled and balanced accuracy separately within guessing, likely and certain. For RQ3 the same 889 errors are divided by 5,758 certain answers and by 1,570 errors respectively. The latter proportion reflects how often people responded with certainty. No independent-trial significance tests were performed. Cluster resampling, per-item deletion and crossed models require linked response records.
+
+## Ethics and design
+
+We analyzed public aggregate counts, recruited nobody and received no individual records. We make no assertion about approval, exemption or consent for the original study. [The author](https://scottaltiparmak.com/research) describes voluntary Research Mode participation, randomized draws from the remaining pool and feedback. [The release](https://doi.org/10.5281/zenodo.24663384) documents exclusions and the interface change. Both simulated classes were AI-generated. Data integrity checks cannot independently validate message labels.
