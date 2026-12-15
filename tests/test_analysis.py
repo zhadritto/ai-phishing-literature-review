@@ -4,7 +4,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 
 from src.load_data import ROOT, load
-from src.metrics import analyze
+from src.metrics import analyze, signal_detection
 
 
 class AnalysisTests(unittest.TestCase):
@@ -50,3 +50,12 @@ class AnalysisTests(unittest.TestCase):
     def test_other_counts(self):
         toy = {k: (10, 8 if k[0] == "phishing" else 6) for k in self.cells}
         self.assertAlmostEqual(analyze(toy)["baselines"][-1]["balanced_accuracy"], 70)
+
+    def test_pooled_detection(self):
+        values = self.results["signal_detection"][0]
+        self.assertAlmostEqual(values["d_prime"], 1.84337113)
+        self.assertAlmostEqual(values["criterion"], 0.15401352)
+
+    def test_detection_symmetry_and_boundary(self):
+        self.assertAlmostEqual(signal_detection(8, 10, 2, 10)["criterion"], 0)
+        self.assertIsNone(signal_detection(10, 10, 2, 10)["d_prime"])
